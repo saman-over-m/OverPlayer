@@ -85,7 +85,7 @@ class PlaybackService : MediaLibraryService() {
                 val root = MediaItem.Builder().setMediaId("overplayer_root")
                     .setMediaMetadata(MediaMetadata.Builder().setTitle("OverPlayer Library")
                         .setIsBrowsable(true).setIsPlayable(false)
-                        .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER).build()).build()
+                        .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED).build()).build()
                 return Futures.immediateFuture(LibraryResult.ofItem(root, params))
             }
 
@@ -98,7 +98,7 @@ class PlaybackService : MediaLibraryService() {
                     val root = MediaItem.Builder().setMediaId("overplayer_root")
                         .setMediaMetadata(MediaMetadata.Builder().setTitle("OverPlayer Library")
                             .setIsBrowsable(true).setIsPlayable(false)
-                            .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER).build()).build()
+                            .setMediaType(MediaMetadata.MEDIA_TYPE_FOLDER_MIXED).build()).build()
                     return Futures.immediateFuture(LibraryResult.ofItem(root, null))
                 }
                 val track = AudioLibrary.load(this@PlaybackService).firstOrNull { it.id.toString() == mediaId }
